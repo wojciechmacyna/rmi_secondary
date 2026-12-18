@@ -1,0 +1,52 @@
+diff --git a/build.sh b/build.sh
+old mode 100755
+new mode 100644
+diff --git a/src/core/alex.h b/src/core/alex.h
+index b3f3746..a71409a 100644
+--- a/src/core/alex.h
++++ b/src/core/alex.h
+@@ -623,10 +623,10 @@ class Alex {
+     if (node == nullptr) {
+       return;
+     } else if (node->is_leaf_) {
+-      data_node_allocator().destroy(static_cast<data_node_type*>(node));
++      [&]() { auto _alex_a = data_node_allocator(); std::allocator_traits<decltype(_alex_a)>::destroy(_alex_a, static_cast<data_node_type*>(node)); }();
+       data_node_allocator().deallocate(static_cast<data_node_type*>(node), 1);
+     } else {
+-      model_node_allocator().destroy(static_cast<model_node_type*>(node));
++      [&]() { auto _alex_a = model_node_allocator(); std::allocator_traits<decltype(_alex_a)>::destroy(_alex_a, static_cast<model_node_type*>(node)); }();
+       model_node_allocator().deallocate(static_cast<model_node_type*>(node), 1);
+     }
+   }
+diff --git a/src/core/alex_nodes.h b/src/core/alex_nodes.h
+index 2a01fce..7910a53 100644
+--- a/src/core/alex_nodes.h
++++ b/src/core/alex_nodes.h
+@@ -68,8 +68,8 @@ template <class T, class P, class Alloc = std::allocator<std::pair<T, P>>>
+ class AlexModelNode : public AlexNode<T, P> {
+  public:
+   typedef AlexModelNode<T, P, Alloc> self_type;
+-  typedef typename Alloc::template rebind<self_type>::other alloc_type;
+-  typedef typename Alloc::template rebind<AlexNode<T, P>*>::other
++  typedef typename std::allocator_traits<Alloc>::template rebind_alloc<self_type> alloc_type;
++  typedef typename std::allocator_traits<Alloc>::template rebind_alloc<AlexNode<T, P>*>
+       pointer_alloc_type;
+ 
+   const Alloc& allocator_;
+@@ -294,11 +294,11 @@ class AlexDataNode : public AlexNode<T, P> {
+  public:
+   typedef std::pair<T, P> V;
+   typedef AlexDataNode<T, P, Compare, Alloc, allow_duplicates> self_type;
+-  typedef typename Alloc::template rebind<self_type>::other alloc_type;
+-  typedef typename Alloc::template rebind<T>::other key_alloc_type;
+-  typedef typename Alloc::template rebind<P>::other payload_alloc_type;
+-  typedef typename Alloc::template rebind<V>::other value_alloc_type;
+-  typedef typename Alloc::template rebind<uint64_t>::other bitmap_alloc_type;
++  typedef typename std::allocator_traits<Alloc>::template rebind_alloc<self_type> alloc_type;
++  typedef typename std::allocator_traits<Alloc>::template rebind_alloc<T> key_alloc_type;
++  typedef typename std::allocator_traits<Alloc>::template rebind_alloc<P> payload_alloc_type;
++  typedef typename std::allocator_traits<Alloc>::template rebind_alloc<V> value_alloc_type;
++  typedef typename std::allocator_traits<Alloc>::template rebind_alloc<uint64_t> bitmap_alloc_type;
+ 
+   const Compare& key_less_;
+   const Alloc& allocator_;

@@ -1,0 +1,20 @@
+# Buildy CMake
+build/
+build_*/
+cmake-build-*/
+
+# Środowisko Python i logi z benchmarków
+.venv/
+ablation_results/*/logs/
+
+# Tymczasowe wykresy i CSV (zostawia CSV/environment.txt/summary.tsv w ablation_results/<host>/)
+/*.png
+/*_results.csv
+/search_experiments_leaves.csv
+ablation_results/*/*.png
+
+# Metadane Windows/WSL
+*:Zone.Identifier
+
+# Luźne CSV w katalogu głównym (wyniki w ablation_results/ zostają)
+/*.csv
