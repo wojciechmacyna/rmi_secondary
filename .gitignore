@@ -18,3 +18,4 @@ ablation_results/*/*.png
 
 # Luźne CSV w katalogu głównym (wyniki w ablation_results/ zostają)
 /*.csv
+ablation_results/

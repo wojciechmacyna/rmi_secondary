@@ -1,0 +1,47 @@
+=== Timestamp ===
+2026-12-18T13:45:47+01:00
+
+=== Host / Kernel / OS ===
+HOST_TAG: cernunnos
+cernunnos
+Linux cernunnos 6.12.74+deb13+1-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.74-2 (2026-03-08) x86_64 GNU/Linux
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+VERSION_ID="13"
+
+=== CPU & Cache ===
+Nazwa modelu:                        Intel(R) Core(TM) i9-9960X CPU @ 3.10GHz
+Skalowanie MHz CPU:                  27%
+CPU max MHz:                         4500,0000
+CPU min MHz:                         1200,0000
+Cache L2:                            16 MiB (16 instancji)
+Cache L3:                            22 MiB (1 instancja)
+CPU governor: powersave
+
+=== Memory ===
+               razem       użyte       wolne    dzielone   buf/cache    dostępne
+Pamięć:         93Gi       4,2Gi        51Gi        36Mi        39Gi        89Gi
+Wymiana:       127Gi       426Mi       127Gi
+
+=== Toolchain & Config ===
+g++ (Debian 14.2.0-19) 14.2.0
+cmake version 4.5.1
+gnuplot 6.0 patchlevel 5
+perf: niedostępny
+LibTorch: /home/wmacyna/miniforge3/envs/rmi (source: env (LIBTORCH_DIR))
+Torch lib dirs: /home/wmacyna/miniforge3/envs/rmi/lib
+LD_LIBRARY_PATH: /home/wmacyna/miniforge3/envs/rmi/lib:/home/wmacyna/miniforge3/envs/rmi/lib:/home/wmacyna/.local/lib:/home/wmacyna/.local/lib64:/home/wmacyna/miniforge3/envs/rmi/lib:/home/wmacyna/.local/lib:/home/wmacyna/.local/lib64
+BUILD_DIR: /home/wmacyna/rmi_secondary/build_cernunnos
+OUT_DIR: /home/wmacyna/rmi_secondary/ablation_results/cernunnos
+CMAKE_CXX_FLAGS: -DRMI_SKIP_PLOTS
+Jobs: 32 | SKIP_PLOTS=1 | SKIP_HEAVY=0
+
+=== Repo State ===
+Commit: 86baa74
+?? ablation_results/cernunnos/
+?? bench_run.log
+
+=== RMI Compile Hints ===
+RMI_ABLATION_LEAF_COUNT (env): <unset>
+/home/wmacyna/rmi_secondary/apps/experiments_config/experiment_config.hpp:18:#ifndef RMI_ABLATION_LEAF_COUNT
+/home/wmacyna/rmi_secondary/apps/experiments_config/experiment_config.hpp:19:#define RMI_ABLATION_LEAF_COUNT 1000
+/home/wmacyna/rmi_secondary/apps/experiments_config/experiment_config.hpp:25:        std::size_t leaf_count = RMI_ABLATION_LEAF_COUNT;

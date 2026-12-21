@@ -1,0 +1,4 @@
+distribution,total_keys,build_ms,avg_lookup_ns,found,queried,leaf_count,max_leaf_error
+Uniform,20000000,1494.23,531.89,100000,100000,1000,190.00
+Normal,20000000,1368.94,553.13,100000,100000,1000,4512.00
+Lognormal,20000000,1389.14,1384.14,100000,100000,1000,7232.00
